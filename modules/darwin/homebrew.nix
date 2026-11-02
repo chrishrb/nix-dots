@@ -55,6 +55,8 @@
         "zoom"
         "claude"
         "claudebar"
+        "open-design"
+        "cloudflare-warp"
 
         # 3d stuff
         "bambu-studio"
