@@ -76,8 +76,6 @@ let
     rate_limit_str="''${rate_limit_str}$(format_rl "''$rl_5h_pct" "''$rl_5h_reset" "5h")"
     # rate_limit_str="''${rate_limit_str}$(format_rl "''$rl_7d_pct" "''$rl_7d_reset" "7d")"
 
-    repo_root=$(cd "''$current_dir" 2>/dev/null && git rev-parse --show-toplevel 2>/dev/null || echo "''$current_dir")
-
     if [ -n "''$effort" ]; then
       printf "🤖 %s | 💪 %s | 🧠 %s | 💰 %s | 🕜 %s | 🌿 %s" "''$model" "''$effort" "''$usage_str" "''$block_str" "''$rate_limit_str" "''$git_str"
     else
@@ -103,12 +101,11 @@ in
         permissions = {
           allow = [
             "Bash(git diff:*)"
+            "Bash(git commit:*)"
             "Edit"
           ];
           ask = [
-            "Bash(git commit:*)"
             "Bash(git push:*)"
-            "Edit"
           ];
           defaultMode = "auto";
         };
