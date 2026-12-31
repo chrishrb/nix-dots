@@ -69,3 +69,6 @@ Defined in `overlays/`, auto-composed via `default.nix`:
 
 Pre-commit hooks enforce **nixfmt**, **stylua**, and **shellcheck**. The dev shell (`nix develop`) provides these plus shfmt and agenix. Run the formatter with `nix fmt`.
 
+## Git
+
+Always commit directly on `main`. Don't create a branch first unless asked.
