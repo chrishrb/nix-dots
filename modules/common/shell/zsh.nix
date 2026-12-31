@@ -164,6 +164,12 @@
         _osc133_preexec() { print -n $'\e]133;C\e\\' }
         add-zsh-hook precmd _osc133_precmd
         add-zsh-hook preexec _osc133_preexec
+
+        # Claude writes bash-style commands: split unquoted variables and pass
+        # unmatched globs through instead of aborting.
+        if [[ "$CLAUDECODE" == "1" ]]; then
+          setopt sh_word_split no_nomatch
+        fi
       ''
       + (
         if config.ai.enable then
