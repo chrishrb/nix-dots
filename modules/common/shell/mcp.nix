@@ -6,10 +6,14 @@
     # MCP servers used in all ai tools like nvim, claude-code, ..
     servers = {
       context7 = {
-        url = "https://mcp.context7.com/mcp";
-        headers = {
-          CONTEXT7_API_KEY = "{file:${config.home-manager.users.${config.user}.age.secrets.context7.path}}";
+        # Local stdio server (https://context7.com/docs/resources/all-clients).
+        # The remote HTTP variant would need the key inlined in a header, which
+        # home-manager can't read from a file; env `.file` refs get wrapped.
+        command = "${pkgs.context7-mcp}/bin/context7-mcp";
+        env = {
+          CONTEXT7_API_KEY.file = "${config.home-manager.users.${config.user}.age.secrets.context7.path}";
         };
+        transportType = "stdio";
       };
       chrome-devtools = {
         command = "${pkgs.chrome-devtools-mcp}/bin/chrome-devtools-mcp";
