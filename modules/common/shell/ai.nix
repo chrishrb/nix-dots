@@ -88,9 +88,12 @@ in
     programs.claude-code = {
       enable = true;
       enableMcpIntegration = true;
+      # Keep settings.json writable so /effort, /model etc. can save to it.
+      # Keys declared below are re-applied on every rebuild.
+      mutableSettings = true;
       settings = {
         # Set default model
-        model = "opus";
+        model = "opusplan";
 
         # No claude code co-authored commits
         attribution = {
