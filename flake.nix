@@ -20,6 +20,12 @@
     # homebrew
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
+      inputs.brew-src.follows = "brew-src";
+    };
+    # newer than nix-homebrew's pin; homebrew-core needs manifest_sha256 support
+    brew-src = {
+      url = "github:Homebrew/brew/7.0.21";
+      flake = false;
     };
     homebrew-bundle = {
       url = "github:homebrew/homebrew-bundle";
@@ -31,10 +37,6 @@
     };
     homebrew-cask = {
       url = "github:homebrew/homebrew-cask";
-      flake = false;
-    };
-    homebrew-jundot-omlx = {
-      url = "github:jundot/omlx";
       flake = false;
     };
 
