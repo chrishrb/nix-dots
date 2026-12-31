@@ -55,12 +55,6 @@
     # pre-commit
     git-hooks.url = "github:cachix/git-hooks.nix";
 
-    # ai tools
-    mcp-hub.url = "github:ravitemer/mcp-hub";
-
-    # TODO: replace when ravitemer/mcphub.nvim#279 is merged
-    mcphub-nvim.url = "github:bahaaza/mcphub.nvim";
-
     ruby-build = {
       url = "github:rbenv/ruby-build";
       flake = false;

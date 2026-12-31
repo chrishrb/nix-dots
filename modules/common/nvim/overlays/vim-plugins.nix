@@ -68,7 +68,6 @@ inputs: _final: prev: {
           "nvim-tree._meta.api.decorator_example"
         ];
       };
-      mcphub-nvim = inputs.mcphub-nvim.packages.${prev.system}.default;
       garbage-day-nvim = prev.vimUtils.buildVimPlugin {
         pname = "garbage-day.nvim";
         version = "unstable";

@@ -306,15 +306,6 @@ local plugins = {
 			},
 			"nvim-telescope/telescope.nvim", -- Optional: For using slash commands
 			{
-				"ravitemer/mcphub.nvim",
-				name = "mcphub.nvim",
-				dependencies = { "nvim-lua/plenary.nvim" },
-				-- cmd = "MCPHub",  -- lazy load
-				config = function()
-					require("chrishrb.plugins.config.mcphub")
-				end,
-			},
-			{
 				"MeanderingProgrammer/render-markdown.nvim",
 				ft = { "codecompanion" },
 			},

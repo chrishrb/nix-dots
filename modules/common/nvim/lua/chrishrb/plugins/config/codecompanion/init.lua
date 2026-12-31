@@ -16,12 +16,6 @@ codecompanion.setup({
 		},
 	},
 	extensions = {
-		mcphub = {
-			callback = "mcphub.extensions.codecompanion",
-			opts = {
-				show_server_tools_in_chat = false,
-			},
-		},
 		history = {
 			enabled = true,
 			opts = {

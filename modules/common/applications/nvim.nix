@@ -7,30 +7,6 @@
 
 let
   nvim = import ../../common/nvim { inherit inputs; };
-
-  mkMcpServer =
-    server:
-    (removeAttrs server [ "disabled" ])
-    // (lib.optionalAttrs (server ? url) { type = "http"; })
-    // (lib.optionalAttrs (server ? command) { type = "stdio"; })
-    // {
-      enabled = !(server.disabled or false);
-    };
-
-  transformedMcpServers =
-    lib.optionalAttrs config.home-manager.users.${config.user}.programs.mcp.enable
-      {
-        mcpServers = lib.mapAttrs (
-          _name: mkMcpServer
-        ) config.home-manager.users.${config.user}.programs.mcp.servers;
-        nativeMCPServers = {
-          neovim = {
-            disabled_tools = [ ];
-          };
-        };
-      };
-
-  mcpHubCfg = pkgs: pkgs.writeText "servers.json" (builtins.toJSON transformedMcpServers);
 in
 {
   options = {
@@ -58,7 +34,7 @@ in
 
         packageDefinitions.replace = {
           nvim =
-            { pkgs, ... }:
+            { ... }:
             {
               categories = {
                 theme = config.theme;
@@ -74,7 +50,6 @@ in
                 flutter = config.flutter.enable;
 
                 ai = config.ai.enable;
-                mcpHubCfg = mcpHubCfg pkgs;
               };
             };
         };

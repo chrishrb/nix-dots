@@ -85,9 +85,6 @@ let
         ];
         latex = with pkgs; [ texlab ];
         php = with pkgs; [ phpactor ];
-        ai = with pkgs; [
-          mcp-hub
-        ];
       };
 
       # This is for plugins that will load at startup without using packadd:
@@ -110,7 +107,6 @@ let
             codecompanion-history-nvim
             dressing-nvim
             mini-diff
-            mcphub-nvim
             render-markdown-nvim
             minuet-ai-nvim
           ];

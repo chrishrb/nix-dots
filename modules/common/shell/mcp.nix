@@ -3,7 +3,7 @@
   home-manager.users.${config.user}.programs.mcp = {
     enable = true;
 
-    # MCP servers used in all ai tools like nvim, claude-code, ..
+    # MCP servers used in ai tools like claude-code
     servers = {
       context7 = {
         # Local stdio server (https://context7.com/docs/resources/all-clients).

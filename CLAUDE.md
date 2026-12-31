@@ -57,7 +57,7 @@ Neovim config lives in `modules/common/nvim/`. Packaged via **nixCats** (Nix-nat
 - `lua/chrishrb/dap/` — Debug adapter configs (go, python, php)
 - `lua/chrishrb/autocommands/` — Filetype/event autocommands
 - `prompts/` — AI prompt templates for codecompanion (commit, refactor, explain, tests, etc.)
-- `overlays/` — Nvim-specific overlays (vim-plugins from flake inputs, mcphub, treesitter)
+- `overlays/` — Nvim-specific overlays (vim-plugins from flake inputs, treesitter)
 
 Key plugins: telescope, nvim-tree, treesitter, nvim-cmp, nvim-lspconfig, trouble, fugitive, gitsigns, nvim-dap, codecompanion (AI), copilot, catppuccin theme, lualine, tmux-navigation.
 
